@@ -1,0 +1,246 @@
+// use prisma-8
+
+// G-GAC — Great Global Academic Consultant
+// Prisma ORM 8 contract (PostgreSQL 15+). Phase 1 pages use starter data in
+// src/lib/data.ts; this contract is the database for Phase 2 (portal + admin).
+// After editing, run: npx prisma contract emit
+// Then apply to a real database with: npx prisma migrate (see PLAN.md Phase 2)
+
+enum Role {
+  SUPER_ADMIN
+  STAFF
+  COUNSELLOR
+  STUDENT
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  OFFER_RECEIVED
+  VISA_PROCESSING
+  ENROLLED
+  REJECTED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  CLOSED
+}
+
+enum BookingMode {
+  ONLINE
+  IN_PERSON_JUBA
+  IN_PERSON_KAMPALA
+}
+
+model User {
+  id            Int                   @id @default(autoincrement())
+  name          String
+  email         String                @unique
+  passwordHash  String
+  role          Role                  @default(STUDENT)
+  phone         String?
+  createdAt     DateTime              @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+  applications  Application[]
+  documents     Document[]
+  inquiries     Inquiry[]
+  bookings      ConsultationBooking[]
+  notifications Notification[]
+  newsPosts     NewsPost[]
+}
+
+model Country {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  slug         String        @unique
+  summary      String
+  tuitionRange String?
+  livingCost   String?
+  visaInfo     String?
+  intakes      String?
+  createdAt    DateTime      @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+  universities University[]
+  scholarships Scholarship[]
+  intakesList  Intake[]
+}
+
+model University {
+  id             Int           @id @default(autoincrement())
+  name           String
+  slug           String        @unique
+  country        Country       @relation(fields: [countryId], references: [id])
+  countryId      Int
+  city           String?
+  ranking        String?
+  tuition        String?
+  popularCourses String?
+  website        String?
+  createdAt      DateTime      @default(now()) @onCreate(now())
+  updatedAt      temporal.UpdatedAt
+  courses        Course[]
+  applications   Application[]
+}
+
+model Course {
+  id                Int          @id @default(autoincrement())
+  title             String
+  slug              String       @unique
+  level             String
+  field             String
+  duration          String?
+  entryRequirements String?
+  university        University   @relation(fields: [universityId], references: [id])
+  universityId      Int
+  createdAt         DateTime     @default(now()) @onCreate(now())
+  updatedAt         temporal.UpdatedAt
+  applications      Application[]
+}
+
+model Scholarship {
+  id          Int       @id @default(autoincrement())
+  title       String
+  provider    String?
+  amount      String?
+  eligibility String?
+  deadline    DateTime?
+  country     Country?  @relation(fields: [countryId], references: [id])
+  countryId   Int?
+  createdAt   DateTime  @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String
+  createdAt   DateTime @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+}
+
+model SuccessStory {
+  id          Int      @id @default(autoincrement())
+  studentName String
+  destination String?
+  university  String?
+  course      String?
+  quote       String
+  photoUrl    String?
+  createdAt   DateTime @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+}
+
+model Application {
+  id           Int               @id @default(autoincrement())
+  student      User              @relation(fields: [studentId], references: [id])
+  studentId    Int
+  university   University?       @relation(fields: [universityId], references: [id])
+  universityId Int?
+  course       Course?           @relation(fields: [courseId], references: [id])
+  courseId     Int?
+  status       ApplicationStatus @default(DRAFT)
+  notes        String?
+  createdAt    DateTime          @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+  documents    Document[]
+}
+
+model Document {
+  id            Int         @id @default(autoincrement())
+  application   Application @relation(fields: [applicationId], references: [id])
+  applicationId Int
+  owner         User        @relation(fields: [ownerId], references: [id])
+  ownerId       Int
+  fileUrl       String
+  fileType      String?
+  verified      Boolean     @default(false)
+  createdAt     DateTime    @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+}
+
+model Inquiry {
+  id          Int        @id @default(autoincrement())
+  name        String
+  email       String
+  phone       String?
+  destination String?
+  message     String?
+  source      String?
+  status      LeadStatus @default(NEW)
+  owner       User?      @relation(fields: [ownerId], references: [id])
+  ownerId     Int?
+  createdAt   DateTime   @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+}
+
+model NewsPost {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  body        String
+  publishedAt DateTime?
+  author      User?    @relation(fields: [authorId], references: [id])
+  authorId    Int?
+  createdAt   DateTime @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+}
+
+model Banner {
+  id        Int      @id @default(autoincrement())
+  title     String
+  imageUrl  String?
+  link      String?
+  active    Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model Intake {
+  id        Int      @id @default(autoincrement())
+  label     String
+  startDate DateTime?
+  deadline  DateTime?
+  country   Country? @relation(fields: [countryId], references: [id])
+  countryId Int?
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  title     String
+  body      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model ConsultationBooking {
+  id        Int         @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  date      DateTime?
+  mode      BookingMode @default(ONLINE)
+  user      User?       @relation(fields: [userId], references: [id])
+  userId    Int?
+  createdAt DateTime    @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model NewsletterSubscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  confirmed Boolean  @default(false)
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
