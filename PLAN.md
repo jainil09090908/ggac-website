@@ -5,12 +5,10 @@
 **Slogan:** Study abroad with us.
 **Offices:** Juba — City Mall Malakia, 3rd Floor, Office 332, Juba, South Sudan · Kampala — Kabalagala, Joyna House, Shop No. 001, Ground Floor, Kampala, Uganda
 **Contacts:** +211 925 742 470 / +256 789 988 854 · globalacademicssd@gmail.com
-**Repo:** `jainil09090908/ggac-website` — NOT created yet (2026-11-29): the connected GitHub App
-returned `403 Resource not accessible by integration` when creating a repo, so it can only
-push to repos already selected in its installation. To unblock: create an EMPTY repo named
-`ggac-website` on github.com (no README), select it at
-https://github.com/apps/meta-muse-ai/installations/new, then tell Muse to push.
-Local code is ready in `~/workspace/ggac-website` and verified (`npm run build` + `npm run lint` pass).
+**Repo:** https://github.com/jainil09090908/ggac-website (public, branch `main`)
+**Pushed:** 2026-11-29 — Phase 1 commit `74cb7365` (42 files, verified: `npm run build` + `npm run lint` pass, all 10 routes return 200).
+Note: the connected GitHub App cannot create repos itself (403), so the repo was created
+by the user on github.com first; Muse pushes to it via the app installation.
 **Stack:** Next.js 16 (App Router, TypeScript) + Tailwind CSS 4 + PostgreSQL + Prisma ORM
 **Status:** Phase 1 in progress — first 8 pages only. Everything else is planned below, ticked off as it lands.
 
