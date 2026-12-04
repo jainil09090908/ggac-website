@@ -1,32 +1,27 @@
 {
-  "name": "ggac-website",
+  "name": "muse-testing",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "contract:emit": "prisma contract emit"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@prisma/orm-postgres": "^8.0.0-rc.25",
-    "dotenv": "^18.0.10",
-    "next": "16.4.6",
-    "pg": "^8.23.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@prisma/cli-engine": "^0.10.4",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "prisma": "^8.0.0-rc.36",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@12.26.0"
 }

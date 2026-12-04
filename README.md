@@ -1,45 +1,36 @@
-# G-GAC Website — Great Global Academic Consultant
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Official website for **Great Global Academic Consultant (G-GAC)** — *Your Gateway to Global Education*.
+## Getting Started
 
-Education consultancy in Juba, South Sudan and Kampala, Uganda, helping students gain
-admission, scholarships and study opportunities abroad.
-
-- **Juba Office:** City Mall Malakia, 3rd Floor, Office 332, Juba, South Sudan — +211 925 742 470
-- **Kampala Office:** Kabalagala, Joyna House, Shop No. 001, Ground Floor, Kampala, Uganda — +256 789 988 854
-- **Email:** globalacademicssd@gmail.com
-
-## Tech stack
-
-- **Next.js 16** (App Router, TypeScript) + **Tailwind CSS 4** — mobile-first, responsive
-- **PostgreSQL + Prisma ORM 8** — database contract in `src/prisma/contract.prisma`
-  (Phase 1 pages use starter data in `src/lib/data.ts`; the DB powers Phase 2: portal + admin)
-- Design: navy `#0A1F44`, royal blue `#1D4ED8`, charcoal `#1F2937`, gold `#C9A227`
-
-## Getting started
+First, run the development server:
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build check
-npm start          # serve the production build
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Phase 2 needs PostgreSQL — copy `.env.example` to `.env` and set `DATABASE_URL`,
-then run `npm run contract:emit` after changing `src/prisma/contract.prisma`.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Project plan
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-See **[PLAN.md](PLAN.md)** — the full plan with tick boxes: all 12 pages, dynamic features,
-database schema, and Phases 1–3. Phase 1 (first 8 pages) is done:
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-1. Home `/` · 2. About `/about` · 3. Study Destinations `/destinations` · 4. Universities `/universities`
-5. Courses `/courses` · 6. Scholarships `/scholarships` · 7. Our Services `/services` · 8. Success Stories `/success-stories`
+## Learn More
 
-Phase 2 adds News, Apply Now, Contact Us, Student Portal and the Admin dashboard.
-Phase 3 adds security hardening, SEO/analytics, QA, documentation, training and handover.
+To learn more about Next.js, take a look at the following resources:
 
-## Deploy
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-The easiest deploy is [Vercel](https://vercel.com/new) (from the creators of Next.js).
-Set `DATABASE_URL` in the hosting dashboard for Phase 2 features.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
